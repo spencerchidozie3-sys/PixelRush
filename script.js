@@ -58,6 +58,31 @@ document.querySelector("#clear-filters").addEventListener("click", () => {
 renderGames();
 document.querySelector("#copyright-year").textContent = new Date().getFullYear();
 
+let installPrompt;
+const installButton = document.querySelector("#install-button");
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  installPrompt = event;
+  installButton.hidden = false;
+});
+installButton.addEventListener("click", async () => {
+  if (!installPrompt) return;
+  await installPrompt.prompt();
+  installPrompt = null;
+  installButton.hidden = true;
+});
+window.addEventListener("appinstalled", () => {
+  installPrompt = null;
+  installButton.hidden = true;
+});
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch((error) => {
+      console.error("PixelRush offline support could not be enabled.", error);
+    });
+  });
+}
+
 const nav = document.querySelector(".main-nav");
 const menuToggle = document.querySelector(".menu-toggle");
 menuToggle.addEventListener("click", () => {
