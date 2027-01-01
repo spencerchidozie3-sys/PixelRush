@@ -26,13 +26,15 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.13"
-      - name: Build debug APK
+      - name: Build debug APK and AAB
         working-directory: android
-        run: gradle --no-daemon --stacktrace assembleDebug
-      - name: Upload debug APK
+        run: gradle --no-daemon --stacktrace assembleDebug bundleDebug
+      - name: Upload debug APK and AAB
         uses: actions/upload-artifact@v4
         with:
-          name: pixelrush-android-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: pixelrush-android-debug-builds
+          path: |
+            android/app/build/outputs/apk/debug/app-debug.apk
+            android/app/build/outputs/bundle/debug/app-debug.aab
           if-no-files-found: error
           retention-days: 30

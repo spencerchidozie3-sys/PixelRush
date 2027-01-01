@@ -22,4 +22,4 @@ Open `https://spencerchidozie3-sys.github.io/PixelRush/` in Chrome on Android. T
 
 ## Android APK
 
-The native Android wrapper lives in `android/` and loads the published PixelRush site in a secure WebView. Run `gradle assembleDebug` from that directory with Android SDK platform 36 installed to build a debug APK at `android/app/build/outputs/apk/debug/app-debug.apk`. The Android APK workflow also builds this APK and publishes it as a downloadable GitHub Actions artifact. This debug build is for testing and direct installation; a Play Store release requires a separately signed release bundle and Play Console account.
+The native Android wrapper lives in `android/` and loads the published PixelRush site in a secure WebView. Run `gradle assembleDebug bundleDebug` from that directory with Android SDK platform 36 installed to build debug packages. The Android workflow publishes the APK and AAB as a downloadable GitHub Actions artifact. These debug-signed builds are for testing; a Play Store release requires a release AAB signed with an upload key and a Play Console account.
